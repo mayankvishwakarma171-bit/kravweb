@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -55,6 +55,240 @@
 .f-bottom{border-top:1px solid rgba(255,255,255,.08);padding:1.25rem 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;font-size:.8rem}
 .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#C5A15B;margin-bottom:.5rem;display:block}
 .sec-h2{font-family:'Charis SIL',Georgia,serif;font-size:clamp(1.4rem,2.5vw,2rem);color:#141C22;margin-bottom:.75rem}
+</style>
+<style id="kravionex-hamburger-css">
+/* Self-contained Hamburger Menu & Drawer Styles (PC + Mobile) */
+.mobile-nav-toggle, #nav-toggle-btn {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 5px !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  padding: 10px 8px !important;
+  border-radius: 8px !important;
+  background: rgba(197, 161, 91, 0.14) !important;
+  border: 1.5px solid rgba(197, 161, 91, 0.45) !important;
+  cursor: pointer !important;
+  color: #182229 !important;
+  z-index: 1005 !important;
+  touch-action: manipulation !important;
+  -webkit-tap-highlight-color: transparent !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  flex-shrink: 0 !important;
+}
+.mobile-nav-toggle:hover, #nav-toggle-btn:hover {
+  background: #C5A15B !important;
+  border-color: #C5A15B !important;
+}
+.mobile-nav-toggle .hamburger-bar, #nav-toggle-btn .hamburger-bar {
+  display: block !important;
+  width: 22px !important;
+  height: 2.5px !important;
+  background-color: #182229 !important;
+  border-radius: 2px !important;
+  pointer-events: none !important;
+}
+.mobile-nav-toggle:hover .hamburger-bar, #nav-toggle-btn:hover .hamburger-bar {
+  background-color: #141C22 !important;
+}
+.drawer-overlay, #drawer-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: rgba(13, 21, 32, 0.65) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  z-index: 99998 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 0.25s ease, visibility 0.25s ease !important;
+}
+.drawer-overlay.active, #drawer-overlay.active {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+.mobile-drawer, #mobile-drawer {
+  position: fixed !important;
+  top: 0 !important;
+  right: -110% !important;
+  width: 340px !important;
+  max-width: 88vw !important;
+  height: 100% !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  background: #FAF8F2 !important;
+  z-index: 99999 !important;
+  box-shadow: -10px 0 35px rgba(0, 0, 0, 0.3) !important;
+  transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s ease !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 1.25rem 1.25rem 2rem 1.25rem !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  border-left: 2px solid #C5A15B !important;
+  box-sizing: border-box !important;
+}
+.mobile-drawer.open, #mobile-drawer.open {
+  right: 0 !important;
+  visibility: visible !important;
+  display: flex !important;
+}
+.mobile-drawer-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding-bottom: 1rem !important;
+  margin-bottom: 1rem !important;
+  border-bottom: 1.5px solid #E4DFC8 !important;
+  flex-shrink: 0 !important;
+}
+.mobile-drawer-close {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background: rgba(20, 28, 34, 0.08) !important;
+  border: 1px solid #E4DFC8 !important;
+  font-size: 1.5rem !important;
+  line-height: 1 !important;
+  color: #182229 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  touch-action: manipulation !important;
+}
+.mobile-drawer-close:hover {
+  background: #C5A15B !important;
+  color: #141C22 !important;
+  border-color: #C5A15B !important;
+}
+.mobile-drawer-body {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+}
+.mobile-nav-links {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.4rem !important;
+}
+.mobile-nav-links > li > a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0.75rem 1rem !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: #182229 !important;
+  text-decoration: none !important;
+  border-radius: 8px !important;
+}
+.mobile-nav-links > li > a:hover,
+.mobile-nav-links > li > a.active {
+  background: rgba(197, 161, 91, 0.16) !important;
+  color: #9E7D3A !important;
+}
+.mobile-dropdown-caret {
+  width: 18px !important;
+  height: 18px !important;
+  transition: transform 0.25s ease !important;
+  flex-shrink: 0 !important;
+}
+.mobile-has-dropdown.open .mobile-dropdown-caret {
+  transform: rotate(180deg) !important;
+}
+.mobile-sub-links {
+  list-style: none !important;
+  padding: 0.25rem 0 0.4rem 0.75rem !important;
+  margin: 0.25rem 0 0.5rem 0.5rem !important;
+  display: none !important;
+  flex-direction: column !important;
+  gap: 0.2rem !important;
+  border-left: 2px solid #C5A15B !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+.mobile-has-dropdown.open .mobile-sub-links {
+  display: flex !important;
+}
+.mobile-sub-links li a {
+  display: block !important;
+  padding: 0.48rem 0.6rem !important;
+  font-size: 0.86rem !important;
+  font-weight: 500 !important;
+  color: #4F5E6B !important;
+  text-decoration: none !important;
+  border-radius: 5px !important;
+}
+.mobile-sub-links li a:hover {
+  color: #9E7D3A !important;
+  background: rgba(197, 161, 91, 0.12) !important;
+}
+.mobile-drawer-cta-wrap {
+  margin-top: 1.25rem !important;
+  padding-top: 1.25rem !important;
+  border-top: 1px solid #E4DFC8 !important;
+}
+.mobile-rfq-btn {
+  display: flex !important;
+  width: 100% !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 0.85rem 1rem !important;
+  font-weight: 700 !important;
+  border-radius: 8px !important;
+  background: #C5A15B !important;
+  color: #141C22 !important;
+  text-decoration: none !important;
+}
+.mobile-drawer-contact-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E4DFC8 !important;
+  border-radius: 8px !important;
+  padding: 1rem !important;
+  font-size: 0.84rem !important;
+  margin-top: 1rem !important;
+  color: #4F5E6B !important;
+}
+.mobile-contact-title {
+  font-weight: 700 !important;
+  color: #9E7D3A !important;
+  text-transform: uppercase !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.05em !important;
+  margin-bottom: 0.4rem !important;
+}
+.mobile-contact-item {
+  margin: 0.3rem 0 !important;
+  font-size: 0.83rem !important;
+  line-height: 1.45 !important;
+}
+.mobile-contact-item a {
+  color: #182229 !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+.nav-actions {
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+}
+@media (max-width: 1024px) {
+  .nav-menu, .nav-actions .btn { display: none !important; }
+}
 </style>
 </head>
 <body>
@@ -131,43 +365,69 @@
         </ul>
         <div class="nav-actions">
           <a href="contact.html" class="btn btn-primary btn-sm">Request Quotation</a>
-          <button class="mobile-nav-toggle" aria-label="Toggle Navigation Menu">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+                    <button type="button" class="mobile-nav-toggle" id="nav-toggle-btn" onclick="openMobileNav()" aria-label="Open Navigation Menu" title="Open Navigation Menu">
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
           </button>
         </div>
       </nav>
     </div>
   </header>
-  <!-- Mobile Drawer -->
-  <div class="drawer-overlay"></div>
-  <aside class="mobile-drawer" aria-label="Mobile Navigation Drawer">
+  <!-- Mobile & PC Responsive Navigation Drawer -->
+  <div class="drawer-overlay" id="drawer-overlay" onclick="closeMobileNav()"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Navigation Drawer">
     <div class="mobile-drawer-header">
-      <a href="index.html" class="brand-logo"><img src="assets/images/kravionex-official-logo.png" alt="Kravionex Machinery LLP Logo" class="brand-logo-img"><div class="brand-text-wrap"><span class="brand-name">Kravionex</span><span class="brand-subtitle">Machinery LLP</span></div></a>
-      <button class="mobile-drawer-close" aria-label="Close Mobile Menu" style="background:none;border:none;font-size:1.5rem;cursor:pointer;">&times;</button>
+      <a href="index.html" class="mobile-logo" onclick="closeMobileNav()" style="display:flex; align-items:center; gap:0.65rem; text-decoration:none;">
+        <img src="assets/images/kravionex-official-logo.png" alt="Kravionex Machinery LLP" style="height:42px; width:42px; border-radius:50%; object-fit:cover; box-shadow:0 2px 8px rgba(0,0,0,0.15);">
+        <div style="display:flex; flex-direction:column;">
+          <span style="font-family:var(--font-serif); font-weight:700; font-size:1.15rem; color:var(--text-primary); line-height:1.1;">Kravionex</span>
+          <span style="font-size:0.65rem; font-weight:700; letter-spacing:0.12em; color:var(--accent-gold-dark); text-transform:uppercase;">Machinery LLP</span>
+        </div>
+      </a>
+      <button type="button" class="mobile-drawer-close" onclick="closeMobileNav()" aria-label="Close Navigation Menu">&times;</button>
     </div>
-    <ul class="mobile-nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li class="mobile-has-dropdown">
-        <a href="products.html" class="active">Products <svg class="mobile-dropdown-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
-        <ul class="mobile-sub-links">
-          <li><a href="circular-batch-fryer-he.html">&#128293; Circular Batch Fryer (Pellet HE)</a></li>
-          <li><a href="rectangular-batch-fryer.html">&#128310; Rectangular Tilting Batch Fryer</a></li>
-          <li><a href="shell-tube-circular-fryer.html">&#127744; Shell &amp; Tube Circular Fryer</a></li>
-          <li><a href="circular-batch-fryer-furnace.html">&#127806; Direct-Fired Batch Fryer</a></li>
-          <li><a href="continuous-fryer-pellet.html">&#9889; Continuous Namkeen Fryer</a></li>
-          <li><a href="multi-product-continuous-frying-system.html">&#127981; Multi-Product Frying System</a></li>
-          <li><a href="semi-automatic-chips-line.html">&#127839; Semi-Auto Chips Line</a></li>
-          <li><a href="automatic-sev-boondi-line.html">&#127744; Automatic Sev &amp; Boondi Line</a></li>
-          <li><a href="namkeen-extruder-machine.html">&#128297; Namkeen &amp; Sev Extruder</a></li>
-          <li><a href="potato-slicer-machine.html">&#129364; Potato &amp; Plantain Slicer</a></li>
-          <li><a href="potato-peeler-machine.html">&#129337; Root Vegetable Peeler</a></li>
-          <li><a href="flavouring-drum-machine.html">&#10024; Flavouring &amp; Seasoning Drum</a></li>
-        </ul>
-      </li>
-      <li><a href="turnkey-lines.html">Our Projects</a></li>
-      <li><a href="about.html">About Us</a></li>
-      <li><a href="contact.html">Contact Us</a></li>
-    </ul>
+    <div class="mobile-drawer-body">
+      <ul class="mobile-nav-links">
+        <li><a href="index.html" onclick="closeMobileNav()">Home</a></li>
+        <li class="mobile-has-dropdown">
+          <a href="products.html" class="mobile-dropdown-toggle active" onclick="return toggleMobileDropdown(this, event);">
+            <span>Products</span>
+            <svg class="mobile-dropdown-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <ul class="mobile-sub-links">
+            <li><a href="products.html" style="font-weight:700;color:var(--accent-gold-dark);" onclick="closeMobileNav()">&rarr; View All Products Catalog</a></li>
+            <li><a href="circular-batch-fryer-he.html" onclick="closeMobileNav()">&bull; Circular Batch Fryer (Pellet HE)</a></li>
+            <li><a href="rectangular-batch-fryer.html" onclick="closeMobileNav()">&bull; Rectangular Tilting Batch Fryer</a></li>
+            <li><a href="continuous-fryer-pellet.html" onclick="closeMobileNav()">&bull; Continuous Namkeen Fryer</a></li>
+            <li><a href="multi-product-continuous-frying-system.html" onclick="closeMobileNav()">&bull; Multi Product Continuous Frying Line</a></li>
+            <li><a href="automatic-sev-boondi-line.html" onclick="closeMobileNav()">&bull; Automatic Sev &amp; Boondi Line</a></li>
+            <li><a href="semi-automatic-chips-line.html" onclick="closeMobileNav()">&bull; Semi-Automatic Potato Chips Line</a></li>
+            <li><a href="shell-tube-circular-fryer.html" onclick="closeMobileNav()">&bull; Shell &amp; Tube Circular Fryer</a></li>
+            <li><a href="namkeen-extruder-machine.html" onclick="closeMobileNav()">&bull; Namkeen &amp; Sev Extruder</a></li>
+            <li><a href="potato-slicer-machine.html" onclick="closeMobileNav()">&bull; High-Speed Potato Slicer</a></li>
+            <li><a href="potato-peeler-machine.html" onclick="closeMobileNav()">&bull; Industrial Potato Peeler</a></li>
+            <li><a href="flavouring-drum-machine.html" onclick="closeMobileNav()">&bull; Octagonal Flavouring Drum</a></li>
+            <li><a href="circular-batch-fryer-furnace.html" onclick="closeMobileNav()">&bull; Direct-Fired Biomass Fryer</a></li>
+          </ul>
+        </li>
+        <li><a href="turnkey-lines.html" onclick="closeMobileNav()">Our Projects</a></li>
+        <li><a href="index.html#clients" onclick="closeMobileNav()">Our Clients</a></li>
+        <li><a href="about.html" onclick="closeMobileNav()">About Us</a></li>
+        <li><a href="contact.html" onclick="closeMobileNav()">Contact Us</a></li>
+      </ul>
+      <div class="mobile-drawer-cta-wrap">
+        <a href="https://wa.me/919930985514?text=Hello%20Kravionex%2C%20I%20would%20like%20to%20request%20an%20instant%20quotation%20for%20food%20processing%20machinery." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block mobile-rfq-btn" onclick="closeMobileNav()">
+          Request Quotation (WhatsApp)
+        </a>
+      </div>
+      <div class="mobile-drawer-contact-card">
+        <p class="mobile-contact-title">Direct Sales &amp; Technical Support</p>
+        <p class="mobile-contact-item"><strong>Phone:</strong> <a href="tel:+919930985514">+91 9930985514</a> / <a href="tel:+917506665188">+91 7506665188</a></p>
+        <p class="mobile-contact-item"><strong>Email:</strong> <a href="mailto:kravionex.machinery@gmail.com">kravionex.machinery@gmail.com</a></p>
+        <p class="mobile-contact-item"><strong>Location:</strong> Maharashtra, India</p>
+      </div>
+    </div>
   </aside>
 <nav class="machine-breadcrumbs"><div class="container"><a href="index.html">Home</a> <span class="sep">&rsaquo;</span> <a href="products.html">Products</a> <span class="sep">&rsaquo;</span> <span>High-Speed Commercial Potato and Plantain Slicer</span></div></nav>
 <section class="mp-hero"><div class="container"><div class="mp-grid">
@@ -211,5 +471,64 @@
 <a href="https://api.whatsapp.com/send?phone=919930985514&text=Hello%20Kravionex%20Machinery%2C%20I%20have%20an%20enquiry." target="_blank" class="floating-whatsapp" aria-label="Chat with Kravionex Sales on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.076-2.023-.474-1.616-.669-2.656-2.316-2.736-2.423-.079-.107-.648-.863-.648-1.646 0-.783.407-1.168.552-1.328.144-.16.315-.2.42-.2.106 0 .212.001.304.006.098.005.228-.037.357.273.131.312.447 1.092.486 1.172.04.08.066.174.013.28-.053.107-.079.174-.158.267-.08.093-.168.207-.24.278-.08.08-.163.167-.07.327.093.16.413.682.886 1.103.61.543 1.123.711 1.283.791.16.08.253.067.346-.04.094-.107.4-.467.507-.627.106-.16.213-.133.359-.08.147.053.931.44 1.091.52.16.08.267.12.306.187.04.066.04.386-.104.791zM12 2C6.477 2 2 6.477 2 12c0 1.891.526 3.662 1.441 5.176L2 22l4.981-1.397C8.423 21.493 10.154 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg><span>Chat with Sales (+91 9930985514)</span></a>
 <script src="js/main.js"></script>
 <script>function handleRFQ(e,f){e.preventDefault();var t='Hello Kravionex Machinery!\nMachine: '+f.machine.value+'\nName: '+f.name.value+'\nPhone: '+f.phone.value+'\nEmail: '+f.email.value+'\nCompany: '+f.company.value+'\nMessage: '+f.message.value;window.open('https://api.whatsapp.com/send?phone=919930985514&text='+encodeURIComponent(t),'_blank');}</script>
+<script id="kravionex-hamburger-js">
+  window.openMobileNav = function() {
+    var d = document.getElementById('mobile-drawer') || document.querySelector('.mobile-drawer');
+    var o = document.getElementById('drawer-overlay') || document.querySelector('.drawer-overlay');
+    if (d) {
+      d.classList.add('open');
+      d.style.setProperty('right', '0', 'important');
+      d.style.setProperty('visibility', 'visible', 'important');
+      d.style.setProperty('display', 'flex', 'important');
+    }
+    if (o) {
+      o.classList.add('active');
+      o.style.setProperty('display', 'block', 'important');
+      o.style.setProperty('opacity', '1', 'important');
+      o.style.setProperty('visibility', 'visible', 'important');
+      o.style.setProperty('pointer-events', 'auto', 'important');
+    }
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+  };
+  window.closeMobileNav = function() {
+    var d = document.getElementById('mobile-drawer') || document.querySelector('.mobile-drawer');
+    var o = document.getElementById('drawer-overlay') || document.querySelector('.drawer-overlay');
+    if (d) {
+      d.classList.remove('open');
+      d.style.setProperty('right', '-110%', 'important');
+    }
+    if (o) {
+      o.classList.remove('active');
+      o.style.setProperty('opacity', '0', 'important');
+      o.style.setProperty('visibility', 'hidden', 'important');
+      o.style.setProperty('pointer-events', 'none', 'important');
+      setTimeout(function() {
+        if (o && (!d || !d.classList.contains('open'))) {
+          o.style.setProperty('display', 'none', 'important');
+        }
+      }, 260);
+    }
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+  };
+  window.toggleMobileDropdown = function(btn, e) {
+    if (e) {
+      if (e.preventDefault) e.preventDefault();
+      if (e.stopPropagation) e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    }
+    var item = btn ? btn.closest('.mobile-has-dropdown') : document.querySelector('.mobile-has-dropdown');
+    if (item) {
+      item.classList.toggle('open');
+    }
+    return false;
+  };
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      window.closeMobileNav();
+    }
+  });
+</script>
 </body>
 </html>
