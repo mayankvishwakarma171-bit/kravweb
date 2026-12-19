@@ -241,6 +241,124 @@
 @media (max-width: 1024px) {
   .nav-menu, .nav-actions .btn { display: none !important; }
 }
+/* Category Filter Strip & Cards Fix */
+.category-strip {
+  position: relative;
+  z-index: 20;
+}
+.category-strip-inner {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.65rem !important;
+  overflow: visible !important;
+}
+.category-pill {
+  cursor: pointer !important;
+  touch-action: manipulation !important;
+}
+@media (max-width: 640px) {
+  .category-strip-inner {
+    justify-content: flex-start !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    padding-bottom: 0.25rem;
+  }
+}
+#products-catalog {
+  padding-top: 2rem !important;
+}
+.krv-filter-status {
+  margin-top: 0.85rem;
+  text-align: center;
+  font-size: 0.88rem;
+  color: #4F5E6B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.krv-filter-status strong {
+  color: #141C22;
+}
+.krv-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(197, 161, 91, 0.16);
+  color: #9E7D3A;
+  border: 1px solid rgba(197, 161, 91, 0.45);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+@keyframes krvCardPop {
+  0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.machine-card.krv-card-pop {
+  animation: krvCardPop 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.krv-filter-toast {
+  position: fixed;
+  top: 96px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-18px);
+  z-index: 9500;
+  background: #141C22;
+  color: #FFFFFF;
+  border: 1.5px solid #C5A15B;
+  border-radius: 999px;
+  padding: 0.65rem 1.25rem;
+  box-shadow: 0 14px 36px rgba(20, 28, 34, 0.28);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s ease;
+  max-width: 92vw;
+}
+.krv-filter-toast.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.krv-toast-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #C5A15B;
+  color: #141C22;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+.krv-toast-jump {
+  background: rgba(197, 161, 91, 0.2);
+  color: #E0C78E;
+  border: 1px solid rgba(197, 161, 91, 0.5);
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.krv-toast-jump:hover {
+  background: #C5A15B;
+  color: #141C22;
+}
 </style>
 </head>
 <body>
@@ -444,21 +562,262 @@
   <nav class="category-strip" aria-label="Machinery Categories">
     <div class="container">
       <div class="category-strip-inner">
-        <button class="category-pill active" data-filter="all">All Machinery (12)</button>
-        <button class="category-pill" data-filter="batch">Batch Fryers (Circular & Rectangular)</button>
-        <button class="category-pill" data-filter="continuous">Continuous Frying Lines</button>
-        <button class="category-pill" data-filter="turnkey">Turnkey Plant Solutions</button>
-        <button class="category-pill" data-filter="extrusion">Namkeen & Extrusion</button>
-        <button class="category-pill" data-filter="prep">Preparation & Seasoning</button>
+        <button type="button" class="category-pill active" data-filter="all" onclick="return kravionexFilterProducts('all', this, event);">All Machinery (12)</button>
+        <button type="button" class="category-pill" data-filter="batch" onclick="return kravionexFilterProducts('batch', this, event);">Batch Fryers (Circular &amp; Rectangular)</button>
+        <button type="button" class="category-pill" data-filter="continuous" onclick="return kravionexFilterProducts('continuous', this, event);">Continuous Frying Lines</button>
+        <button type="button" class="category-pill" data-filter="turnkey" onclick="return kravionexFilterProducts('turnkey', this, event);">Turnkey Plant Solutions</button>
+        <button type="button" class="category-pill" data-filter="extrusion" onclick="return kravionexFilterProducts('extrusion', this, event);">Namkeen &amp; Extrusion</button>
+        <button type="button" class="category-pill" data-filter="prep" onclick="return kravionexFilterProducts('prep', this, event);">Preparation &amp; Seasoning</button>
+      </div>
+      <div id="krv-filter-status" class="krv-filter-status">
+        <span class="krv-status-badge">&#10003; Showing all <strong>12</strong> machines</span>
       </div>
     </div>
   </nav>
 
   <!-- Product Catalog Grid -->
-  <section class="section-spacing">
+  <section class="section-spacing" id="products-catalog">
     <div class="container">
-      <div class="machinery-grid">
-        <!-- Rendered dynamically by js/main.js -->
+      <div class="machinery-grid" id="products-machinery-grid">
+        <div class="machine-card" data-category="batch">
+          <div class="machine-card-image">
+            <span class="machine-badge">High Thermal Efficiency</span>
+            <img src="assets/images/circular-batch-fryer-pellet-he.png" alt="Circular Batch Fryer with Pellet Heat Exchanger" loading="lazy">
+          </div>
+          <div class="machine-card-body">
+            <div class="machine-category-name">Batch Frying System</div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0 0 0.5rem;">Circular Batch Fryer with Pellet Heat Exchanger</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Precision-engineered circular batch fryer integrated with an external pellet-fired multi-pass heat exchanger, continuous circulation pump, and stainless steel oil holding vessel.</p>
+            <div style="background: var(--bg-surface-warm); padding: 0.5rem 0.75rem; border-radius: 4px; font-size: 0.8rem; margin-bottom: 1rem;">
+              <div><strong>Capacity:</strong> 40 - 150 kg/hr (Batch dependent)</div>
+              <div style="margin-top: 2px;"><strong>Fuel:</strong> <span style="color: var(--accent-gold-dark);">Pellet / Gas / Diesel / Wooden Boiler</span></div>
+            </div>
+            <div class="machine-card-footer" style="margin-top: auto; display: flex; gap: 0.5rem;">
+              <a href="circular-batch-fryer-he.html" class="btn btn-primary btn-sm" style="flex: 1; justify-content: center;">Full Details &rarr;</a>
+              <a href="https://api.whatsapp.com/send?phone=919930985514&text=Hello%20Kravionex%2C%20I%20want%20a%20quotation%20for%20Circular%20Batch%20Fryer%20with%20Pellet%20Heat%20Exchanger" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm" style="border-color: #25D366; color: #25D366;">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="machine-card" data-category="batch">
+          <div class="machine-card-image">
+            <span class="machine-badge">Tilting Basket System</span>
+            <img src="assets/images/rectangular-batch-fryer.png" alt="Rectangular Tilting Batch Fryer with Biomass Heat Exchanger" loading="lazy">
+          </div>
+          <div class="machine-card-body">
+            <div class="machine-category-name">Batch Frying System</div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0 0 0.5rem;">Rectangular Tilting Batch Fryer with Biomass Heat Exchanger</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Heavy-duty rectangular frying kettle featuring motorized basket tilting, continuous oil filtration bucket, air-cooled pump, and automated pellet burner unit.</p>
+            <div style="background: var(--bg-surface-warm); padding: 0.5rem 0.75rem; border-radius: 4px; font-size: 0.8rem; margin-bottom: 1rem;">
+              <div><strong>Capacity:</strong> 50 - 200 kg/hr</div>
+              <div style="margin-top: 2px;"><strong>Fuel:</strong> <span style="color: var(--accent-gold-dark);">Pellet / Gas / Diesel / Wooden Boiler</span></div>
+            </div>
+            <div class="machine-card-footer" style="margin-top: auto; display: flex; gap: 0.5rem;">
+              <a href="rectangular-batch-fryer.html" class="btn btn-primary btn-sm" style="flex: 1; justify-content: center;">Full Details &rarr;</a>
+              <a href="https://api.whatsapp.com/send?phone=919930985514&text=Hello%20Kravionex%2C%20I%20want%20a%20quotation%20for%20Rectangular%20Tilting%20Batch%20Fryer" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm" style="border-color: #25D366; color: #25D366;">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="machine-card" data-category="continuous">
+          <div class="machine-card-image">
+            <span class="machine-badge">Continuous High-Volume Line</span>
+            <img src="assets/images/continuous-fryer-pellet-he.png" alt="Continuous Namkeen & Pellet Fryer with Pellet Heat Exchanger" loading="lazy">
+          </div>
+          <div class="machine-card-body">
+            <div class="machine-category-name">Continuous Frying Line</div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0 0 0.5rem;">Continuous Namkeen &amp; Pellet Fryer with Pellet Heat Exchanger</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Industrial continuous frying system with multi-layer flight conveyor, sediment removal, external high-efficiency pellet heat exchanger, and centralized touchscreen PLC.</p>
+            <div style="background: var(--bg-surface-warm); padding: 0.5rem 0.75rem; border-radius: 4px; font-size: 0.8rem; margin-bottom: 1rem;">
+              <div><strong>Capacity:</strong> 300 / 500 / 1000 kg/hr</div>
+              <div style="margin-top: 2px;"><strong>Fuel:</strong> <span style="color: var(--accent-gold-dark);">Pellet / Gas / Diesel / Wooden Boiler</span></div>
+            </div>
+            <div class="machine-card-footer" style="margin-top: auto; display: flex; gap: 0.5rem;">
+              <a href="continuous-fryer-pellet.html" class="btn btn-primary btn-sm" style="flex: 1; justify-content: center;">Full Details &rarr;</a>
+              <a href="https://api.whatsapp.com/send?phone=919930985514&text=Hello%20Kravionex%2C%20I%20want%20a%20quotation%20for%20Continuous%20Namkeen%20%26%20Pellet%20Fryer" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm" style="border-color: #25D366; color: #25D366;">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="machine-card" data-category="continuous">
+          <div class="machine-card-image">
+            <span class="machine-badge">Turnkey Industrial Scale</span>
+            <img src="assets/images/continuous-fryer-boiler.png" alt="Multi Product Continuous Frying System" loading="lazy">
+          </div>
+          <div class="machine-card-body">
+            <div class="machine-category-name">Continuous Frying Line</div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0 0 0.5rem;">Multi Product Continuous Frying System</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem;">High-throughput continuous multi-product frying system equipped with external vertical thermal oil heater, continuous fine filter, jacketed cooling tank, and multi-sensor PLC cabinet.</p>
+            <div style="background: var(--bg-surface-warm); padding: 0.5rem 0.75rem; border-radius: 4px; font-size: 0.8rem; margin-bottom: 1rem;">
+              <div><strong>Capacity:</strong> 300 - 1,200 kg/hr</div>
+              <div style="margin-top: 2px;"><strong>Fuel:</strong> <span style="color: var(--accent-gold-dark);">Pellet / Gas / Diesel / Wooden Boiler</span></div>
+            </div>
+            <div class="machine-card-footer" style="margin-top: auto; display: flex; gap: 0.5rem;">
+              <a href="multi-product-continuous-frying-system.html" class="btn btn-primary btn-sm" style="flex: 1; justify-content: center;">Full Details &rarr;</a>
+              <a href="https://api.whatsapp.com/send?phone=919930985514&text=Hello%20Kravionex%2C%20I%20want%20a%20quotation%20for%20Multi%20Product%20Continuous%20Frying%20System" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm" style="border-color: #25D366; color: #25D366;">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="machine-card" data-category="turnkey">
+          <div class="machine-card-image">
+            <span class="machine-badge">Turnkey End-to-End Plant</span>
+            <img src="assets/images/automatic-sev-boondi-line.png" alt="Fully Automatic Boondi & Nylon Sev Production Line" loading="lazy">
+          </div>
+          <div class="machine-card-body">
+            <div class="machine-category-name">Turnkey Production Line</div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0 0 0.5rem;">Fully Automatic Boondi &amp; Nylon Sev Production Line</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Complete automated continuous processing arrangement from slurry preparation, boondi/sev dropping attachment, continuous fryer, continuous hydro de-oiler, cooling conveyor to zig-zag flavouring drum.</p>
+            <div style="background: var(--bg-surface-warm); padding: 0.5rem 0.75rem; border-radius: 4px; font-size: 0.8rem; margin-bottom: 1rem;">
+              <div><strong>Capacity:</strong> 200 - 800 kg/hr integrated line</div>
+              <div style="margin-top: 2px;"><strong>Fuel:</strong> <span style="color: var(--accent-gold-dark);">Pellet / Gas / Diesel / Wooden Boiler</span></div>
+            </div>
+            <div class="machine-card-footer" style="margin-top: auto; display: flex; gap: 0.5rem;">
+              <a href="automatic-sev-boondi-line.html" class="btn btn-primary btn-sm" style="flex: 1; justify-content: center;">Full Details &rarr;</a>
+              <a href="https://api.whatsapp.com/send?phone=919930985514&text=Hello%20Kravionex%2C%20I%20want%20a%20quotation%20for%20Fully%20Automatic%20Boondi%20%26%20Nylon%20Sev%20Line" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm" style="border-color: #25D366; color: #25D366;">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="machine-card" data-category="turnkey">
+          <div class="machine-card-image">
+            <span class="machine-badge">Commercial Enterprise Solution</span>
+            <img src="assets/images/semi-automatic-chips-line.png" alt="Semi-Automatic Potato Chips Line (50 & 100 kg/hr)" loading="lazy">
+          </div>
+          <div class="machine-card-body">
+            <div class="machine-category-name">Turnkey Production Line</div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0 0 0.5rem;">Semi-Automatic Potato Chips Line (50 &amp; 100 kg/hr)</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Modular, high-return processing line featuring peeler, high-speed slicer, rectangular fryer with tilting system, vibro shaker with oil collection, inspection conveyor, and continuous flavour applicator.</p>
+            <div style="background: var(--bg-surface-warm); padding: 0.5rem 0.75rem; border-radius: 4px; font-size: 0.8rem; margin-bottom: 1rem;">
+              <div><strong>Capacity:</strong> 50 kg/hr &amp; 100 kg/hr finished product output</div>
+              <div style="margin-top: 2px;"><strong>Fuel:</strong> <span style="color: var(--accent-gold-dark);">Pellet / Gas / Diesel / Wooden Boiler</span></div>
+            </div>
+            <div class="machine-card-footer" style="margin-top: auto; display: flex; gap: 0.5rem;">
+              <a href="semi-automatic-chips-line.html" class="btn btn-primary btn-sm" style="flex: 1; justify-content: center;">Full Details &rarr;</a>
+              <a href="https://api.whatsapp.com/send?phone=919930985514&text=Hello%20Kravionex%2C%20I%20want%20a%20quotation%20for%20Semi-Automatic%20Potato%20Chips%20Line" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm" style="border-color: #25D366; color: #25D366;">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="machine-card" data-category="batch">
+          <div class="machine-card-image">
+            <span class="machine-badge">Sanitary Shell &amp; Tube</span>
+            <img src="assets/images/shell-tube-circular-fryer.png" alt="Circular Batch Fryer with Shell & Tube External Heat Exchanger" loading="lazy">
+          </div>
+          <div class="machine-card-body">
+            <div class="machine-category-name">Batch Frying System</div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0 0 0.5rem;">Circular Batch Fryer with Shell &amp; Tube External Heat Exchanger</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Advanced circular batch fryer linked with a horizontal shell-and-tube heat exchanger, circulation booster pump, fine bucket filter, and remote electrical control desk.</p>
+            <div style="background: var(--bg-surface-warm); padding: 0.5rem 0.75rem; border-radius: 4px; font-size: 0.8rem; margin-bottom: 1rem;">
+              <div><strong>Capacity:</strong> 60 - 180 kg/hr</div>
+              <div style="margin-top: 2px;"><strong>Fuel:</strong> <span style="color: var(--accent-gold-dark);">Pellet / Gas / Diesel / Wooden Boiler</span></div>
+            </div>
+            <div class="machine-card-footer" style="margin-top: auto; display: flex; gap: 0.5rem;">
+              <a href="shell-tube-circular-fryer.html" class="btn btn-primary btn-sm" style="flex: 1; justify-content: center;">Full Details &rarr;</a>
+              <a href="https://api.whatsapp.com/send?phone=919930985514&text=Hello%20Kravionex%2C%20I%20want%20a%20quotation%20for%20Circular%20Batch%20Fryer%20with%20Shell%20%26%20Tube%20Heat%20Exchanger" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm" style="border-color: #25D366; color: #25D366;">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="machine-card" data-category="extrusion">
+          <div class="machine-card-image">
+            <span class="machine-badge">Multi-Die Extrusion</span>
+            <img src="assets/images/namkeen-extruder-machine.png" alt="Heavy-Duty Namkeen & Sev Extruder Machine" loading="lazy">
+          </div>
+          <div class="machine-card-body">
+            <div class="machine-category-name">Namkeen &amp; Extrusion</div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0 0 0.5rem;">Heavy-Duty Namkeen &amp; Sev Extruder Machine</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Precision overhead namkeen extruder with pivoting counter-balanced arm, quick-change brass and stainless steel dies, adjustable pressing speed, and mobile castor base.</p>
+            <div style="background: var(--bg-surface-warm); padding: 0.5rem 0.75rem; border-radius: 4px; font-size: 0.8rem; margin-bottom: 1rem;">
+              <div><strong>Capacity:</strong> 80 - 300 kg/hr dough extrusion</div>
+              <div style="margin-top: 2px;"><strong>Fuel:</strong> <span style="color: var(--accent-gold-dark);">Electric (415V, 3-Phase) / Line-Integrated</span></div>
+            </div>
+            <div class="machine-card-footer" style="margin-top: auto; display: flex; gap: 0.5rem;">
+              <a href="namkeen-extruder-machine.html" class="btn btn-primary btn-sm" style="flex: 1; justify-content: center;">Full Details &rarr;</a>
+              <a href="https://api.whatsapp.com/send?phone=919930985514&text=Hello%20Kravionex%2C%20I%20want%20a%20quotation%20for%20Heavy-Duty%20Namkeen%20%26%20Sev%20Extruder%20Machine" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm" style="border-color: #25D366; color: #25D366;">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="machine-card" data-category="prep">
+          <div class="machine-card-image">
+            <span class="machine-badge">Digital Touch Controller</span>
+            <img src="assets/images/potato-slicer-machine.png" alt="High-Speed Commercial Potato & Plantain Slicer" loading="lazy">
+          </div>
+          <div class="machine-card-body">
+            <div class="machine-category-name">Preparation &amp; Seasoning</div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0 0 0.5rem;">High-Speed Commercial Potato &amp; Plantain Slicer</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem;">High-speed vegetable slicing system featuring water injection feed, digital touchscreen interface, rotary cutting rotor with hardened stainless steel blades, and mobile base.</p>
+            <div style="background: var(--bg-surface-warm); padding: 0.5rem 0.75rem; border-radius: 4px; font-size: 0.8rem; margin-bottom: 1rem;">
+              <div><strong>Capacity:</strong> 300 - 800 kg/hr raw input</div>
+              <div style="margin-top: 2px;"><strong>Fuel:</strong> <span style="color: var(--accent-gold-dark);">Electric (415V, 3-Phase) / Line-Integrated</span></div>
+            </div>
+            <div class="machine-card-footer" style="margin-top: auto; display: flex; gap: 0.5rem;">
+              <a href="potato-slicer-machine.html" class="btn btn-primary btn-sm" style="flex: 1; justify-content: center;">Full Details &rarr;</a>
+              <a href="https://api.whatsapp.com/send?phone=919930985514&text=Hello%20Kravionex%2C%20I%20want%20a%20quotation%20for%20High-Speed%20Commercial%20Potato%20%26%20Plantain%20Slicer" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm" style="border-color: #25D366; color: #25D366;">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="machine-card" data-category="prep">
+          <div class="machine-card-image">
+            <span class="machine-badge">Carborundum Abrasive</span>
+            <img src="assets/images/potato-peeler-machine.png" alt="Industrial Abrasive Potato & Root Vegetable Peeler" loading="lazy">
+          </div>
+          <div class="machine-card-body">
+            <div class="machine-category-name">Preparation &amp; Seasoning</div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0 0 0.5rem;">Industrial Abrasive Potato &amp; Root Vegetable Peeler</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Food-grade vertical abrasive peeler with carborundum lined chamber, continuous water flushing spray, quick discharge door, and stainless steel structural enclosure.</p>
+            <div style="background: var(--bg-surface-warm); padding: 0.5rem 0.75rem; border-radius: 4px; font-size: 0.8rem; margin-bottom: 1rem;">
+              <div><strong>Capacity:</strong> 150 - 400 kg/hr (15 - 30 kg per batch cycle)</div>
+              <div style="margin-top: 2px;"><strong>Fuel:</strong> <span style="color: var(--accent-gold-dark);">Electric (415V, 3-Phase) / Line-Integrated</span></div>
+            </div>
+            <div class="machine-card-footer" style="margin-top: auto; display: flex; gap: 0.5rem;">
+              <a href="potato-peeler-machine.html" class="btn btn-primary btn-sm" style="flex: 1; justify-content: center;">Full Details &rarr;</a>
+              <a href="https://api.whatsapp.com/send?phone=919930985514&text=Hello%20Kravionex%2C%20I%20want%20a%20quotation%20for%20Industrial%20Abrasive%20Potato%20Peeler" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm" style="border-color: #25D366; color: #25D366;">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="machine-card" data-category="prep">
+          <div class="machine-card-image">
+            <span class="machine-badge">Gentle Tumble Coating</span>
+            <img src="assets/images/flavouring-drum-machine.png" alt="Industrial Octagonal Seasoning & Flavouring Drum" loading="lazy">
+          </div>
+          <div class="machine-card-body">
+            <div class="machine-category-name">Preparation &amp; Seasoning</div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0 0 0.5rem;">Industrial Octagonal Seasoning &amp; Flavouring Drum</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Stainless steel octagonal tumbling drum designed for uniform powder adhesion without product breakage, featuring adjustable tilt angle and castor wheels.</p>
+            <div style="background: var(--bg-surface-warm); padding: 0.5rem 0.75rem; border-radius: 4px; font-size: 0.8rem; margin-bottom: 1rem;">
+              <div><strong>Capacity:</strong> 50 - 250 kg/hr batch or continuous mode</div>
+              <div style="margin-top: 2px;"><strong>Fuel:</strong> <span style="color: var(--accent-gold-dark);">Electric (415V, 3-Phase) / Line-Integrated</span></div>
+            </div>
+            <div class="machine-card-footer" style="margin-top: auto; display: flex; gap: 0.5rem;">
+              <a href="flavouring-drum-machine.html" class="btn btn-primary btn-sm" style="flex: 1; justify-content: center;">Full Details &rarr;</a>
+              <a href="https://api.whatsapp.com/send?phone=919930985514&text=Hello%20Kravionex%2C%20I%20want%20a%20quotation%20for%20Industrial%20Octagonal%20Seasoning%20Drum" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm" style="border-color: #25D366; color: #25D366;">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="machine-card" data-category="batch">
+          <div class="machine-card-image">
+            <span class="machine-badge">Economical Biomass Fired</span>
+            <img src="assets/images/circular-batch-fryer-furnace.png" alt="Direct-Fired Circular Batch Fryer with Biomass Pellet Furnace" loading="lazy">
+          </div>
+          <div class="machine-card-body">
+            <div class="machine-category-name">Batch Frying System</div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0 0 0.5rem;">Direct-Fired Circular Batch Fryer with Biomass Pellet Furnace</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Rugged circular batch fryer with direct-coupled automated pellet furnace, thermal insulation jacket, analog temperature monitoring, and high-lip discharge chute.</p>
+            <div style="background: var(--bg-surface-warm); padding: 0.5rem 0.75rem; border-radius: 4px; font-size: 0.8rem; margin-bottom: 1rem;">
+              <div><strong>Capacity:</strong> 30 - 100 kg/hr</div>
+              <div style="margin-top: 2px;"><strong>Fuel:</strong> <span style="color: var(--accent-gold-dark);">Pellet / Gas / Diesel / Wooden Boiler</span></div>
+            </div>
+            <div class="machine-card-footer" style="margin-top: auto; display: flex; gap: 0.5rem;">
+              <a href="circular-batch-fryer-furnace.html" class="btn btn-primary btn-sm" style="flex: 1; justify-content: center;">Full Details &rarr;</a>
+              <a href="https://api.whatsapp.com/send?phone=919930985514&text=Hello%20Kravionex%2C%20I%20want%20a%20quotation%20for%20Direct-Fired%20Circular%20Batch%20Fryer" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm" style="border-color: #25D366; color: #25D366;">WhatsApp</a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -839,6 +1198,77 @@
       window.closeMobileNav();
     }
   });
+</script>
+<div id="krv-filter-toast" class="krv-filter-toast" role="status" aria-live="polite"></div>
+<script id="kravionex-products-filter-js">
+  (function() {
+    var toastTimer = null;
+
+    window.kravionexJumpToCatalog = function() {
+      var catalog = document.getElementById('products-catalog');
+      if (!catalog) return;
+      var headerH = 88;
+      var top = catalog.getBoundingClientRect().top + window.pageYOffset - headerH;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    };
+
+    window.kravionexFilterProducts = function(filter, btn, e) {
+      if (e) {
+        if (e.preventDefault) e.preventDefault();
+        if (e.stopPropagation) e.stopPropagation();
+        if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      }
+      var pills = document.querySelectorAll('.category-strip .category-pill');
+      pills.forEach(function(p) { p.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+
+      var label = btn ? btn.textContent.trim() : 'Selected Category';
+      var cards = document.querySelectorAll('#products-machinery-grid .machine-card, .machinery-grid .machine-card');
+      var shownCount = 0;
+
+      cards.forEach(function(card) {
+        var cat = card.getAttribute('data-category');
+        card.classList.remove('krv-card-pop');
+        if (!filter || filter === 'all' || cat === filter) {
+          card.style.display = 'flex';
+          void card.offsetWidth;
+          card.classList.add('krv-card-pop');
+          shownCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      var statusEl = document.getElementById('krv-filter-status');
+      if (statusEl) {
+        var word = shownCount === 1 ? 'machine' : 'machines';
+        statusEl.innerHTML = '<span class="krv-status-badge">&#10003; Showing <strong>' + shownCount + '</strong> ' + word + ' in <strong>' + label + '</strong></span>';
+      }
+
+      var toast = document.getElementById('krv-filter-toast');
+      if (toast) {
+        var mWord = shownCount === 1 ? 'Machine' : 'Machines';
+        toast.innerHTML =
+          '<span class="krv-toast-dot">&#10003;</span>' +
+          '<span><strong>' + label + '</strong> &bull; ' + shownCount + ' ' + mWord + ' Updated Below</span>' +
+          '<button type="button" class="krv-toast-jump" onclick="kravionexJumpToCatalog()">View &darr;</button>';
+        toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function() {
+          toast.classList.remove('show');
+        }, 3500);
+      }
+
+      var strip = document.querySelector('.category-strip');
+      if (strip) {
+        var targetTop = strip.getBoundingClientRect().top + window.pageYOffset - 82;
+        if (window.pageYOffset < targetTop - 10) {
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        }
+      }
+      return false;
+    };
+  })();
 </script>
 </body>
 </html>
